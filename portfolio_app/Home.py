@@ -3,17 +3,17 @@ import streamlit as st
 # Set page to wide for a "Gallery" feel
 st.set_page_config(page_title="The Digital Gallery", page_icon="🎨", layout="wide")
 
-# --- CUSTOM CSS FOR ARTISTIC TOUCH ---
+# --- CUSTOM CSS (FIXED ERROR HERE) ---
 st.markdown("""
     <style>
     .main {
         background-color: #0e1117;
     }
-    .stHeader {
+    h1, h2, h3 {
         font-family: 'Serif';
     }
     </style>
-    """, unsafe_base64=True)
+    """, unsafe_allow_html=True)
 
 # --- HEADER SECTION ---
 st.title("🎨 The Digital Gallery of Kiero")
@@ -39,7 +39,7 @@ with col2:
     functional art for the community.
     """)
     
-    # Using an expander to act like a "Gallery Brochure"
+    # Gallery Brochure
     with st.expander("📖 Curator's Statement"):
         st.write("""
         My work focuses on the intersection of technology and sustainability. 
@@ -51,16 +51,13 @@ with col2:
     st.write("---")
     st.subheader("Current Exhibit: EcoTrack")
     st.success("📍 Real-time Tracking • ♻️ Waste Management • 🎮 Gamified sorting")
-    st.write("A real-time tracking system designed with precision and purpose.")
-
-    # Social Plaques
-    c1, c2, c3 = st.columns(3)
+    
+    # Social buttons
+    c1, c2 = st.columns(2)
     with c1:
         st.link_button("GitHub Canvas", "https://github.com/KingKiero")
     with c2:
         st.link_button("Artist Profile", "https://facebook.com")
-    with c3:
-        st.button("Contact Curator")
 
 # --- FOOTER ---
 st.write("---")
