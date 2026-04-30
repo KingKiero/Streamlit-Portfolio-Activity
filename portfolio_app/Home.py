@@ -1,64 +1,58 @@
 import streamlit as st
 
-# Set page to wide for a "Gallery" feel
-st.set_page_config(page_title="The Digital Gallery", page_icon="🎨", layout="wide")
+# Set page to wide to showcase art
+st.set_page_config(page_title="Kiero's Digital Canvas", page_icon="🎨", layout="wide")
 
-# --- CUSTOM CSS (FIXED ERROR HERE) ---
 st.markdown("""
     <style>
-    .main {
-        background-color: #0e1117;
-    }
-    h1, h2, h3 {
-        font-family: 'Serif';
-    }
+    .main { background-color: #0b0d11; }
+    h1 { font-family: 'Georgia', serif; color: #f0f2f6; text-align: center; }
+    .stTabs [data-baseweb="tab-list"] { justify-content: center; }
     </style>
     """, unsafe_allow_html=True)
 
-# --- HEADER SECTION ---
-st.title("🎨 The Digital Gallery of Kiero")
+# --- ARTIST HEADER ---
+st.title("THE DIGITAL CANVAS OF KIERO")
 st.write("---")
 
-# --- MAIN CONTENT ---
-col1, col2 = st.columns([1, 2], gap="large")
+# --- MAIN FEATURED PIECE ---
+# This is where your best digital art goes
+col_hero1, col_hero2, col_hero3 = st.columns([1, 4, 1])
+with col_hero2:
+    st.subheader("Featured Work: *The Vision*")
+    # Replace the URL with your actual art file later!
+    st.image("https://placehold.co/1200x600/1f2937/ffffff?text=DISPLAY+YOUR+MAIN+DIGITAL+ART+HERE", 
+             use_container_width=True,
+             caption="Exhibited by Kiero R. Espinosa [BSCS 3C]")
 
-with col1:
-    # Stylized Placeholder for your Portrait
-    st.image("https://placehold.co/400x500/1f2937/ffffff?text=Kiero+Espinosa\nCurator", 
-             caption="Curator: Kiero R. Espinosa [BSCS 3C]")
-    
-    st.write("---")
-    st.subheader("The Palette")
-    st.info("Python • Streamlit • Matplotlib • SQL")
+st.write("---")
 
-with col2:
-    st.header("The Vision")
-    st.markdown("""
-    Architecture meets code. I view software development as a form of 
-    **digital sculpting**—taking raw logic and turning it into meaningful, 
-    functional art for the community.
-    """)
-    
-    # Gallery Brochure
-    with st.expander("📖 Curator's Statement"):
-        st.write("""
-        My work focuses on the intersection of technology and sustainability. 
-        Just as an artist chooses their medium, I choose frameworks like **Streamlit** 
-        to bring data to life. My current focus is refining **EcoTrack**, 
-        a masterpiece of real-time logistics and environmental responsibility.
-        """)
+# --- ART GALLERY GRID ---
+st.header("The Collection")
+col_a, col_b, col_c = st.columns(3)
 
-    st.write("---")
-    st.subheader("Current Exhibit: EcoTrack")
-    st.success("📍 Real-time Tracking • ♻️ Waste Management • 🎮 Gamified sorting")
-    
-    # Social buttons
-    c1, c2 = st.columns(2)
+with col_a:
+    st.image("https://placehold.co/400x400/262730/ffffff?text=Digital+Art+01")
+    st.caption("**EcoTrack UI Concept** - A fusion of utility and aesthetics.")
+
+with col_b:
+    st.image("https://placehold.co/400x400/262730/ffffff?text=Digital+Art+02")
+    st.caption("**The Palette** - Exploring color theory in software.")
+
+with col_c:
+    st.image("https://placehold.co/400x400/262730/ffffff?text=Digital+Art+03")
+    st.caption("**Community Flow** - Visualizing waste management data as art.")
+
+# --- CURATOR'S CORNER ---
+st.write("---")
+with st.container():
+    c1, c2 = st.columns([1, 2])
     with c1:
-        st.link_button("GitHub Canvas", "https://github.com/KingKiero")
+        st.subheader("The Artist")
+        st.info("Kiero R. Espinosa | 3rd Year Computer Science")
     with c2:
-        st.link_button("Artist Profile", "https://facebook.com")
+        st.subheader("The Philosophy")
+        st.write("> *Code is just another brush. Software is just another canvas.*")
+        st.link_button("View GitHub Canvas", "https://github.com/KingKiero")
 
-# --- FOOTER ---
-st.write("---")
-st.caption("© 2026 Kiero R. Espinosa | Built with passion and Python.")
+st.caption("© 2026 | Built with Streamlit and Creative Logic.")
