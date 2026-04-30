@@ -1,47 +1,79 @@
 import streamlit as st
 
-st.title("💻 My Projects")
-st.write("A showcase of my recent work in software development and data analysis.")
+# Page configuration
+st.set_page_config(page_title="The Exhibits | Projects", layout="wide")
 
-# --- Project 1: EcoTrack ---
-with st.container():
-    st.subheader("🚛 EcoTrack: Garbage Truck Tracking System")
-    col1, col2 = st.columns([2, 1])
-    with col1:
-        st.write("""
-        Developed for Barangay Cabitan, this application focuses on real-time 
-        tracking of garbage trucks to improve community waste management. 
-        It integrates tracking features and interactive elements to keep 
-        citizens informed.
-        """)
-        st.write("**Tech Stack:** Python, Streamlit, Real-time APIs")
-    with col2:
-        st.success("Thesis Project - Successfully Defended")
+# Custom CSS for the gallery aesthetic
+st.markdown("""
+    <style>
+    .main { background-color: #0b0d11; }
+    h1, h2, h3 { font-family: 'Georgia', serif; color: #f0f2f6; }
+    .stCard {
+        border-radius: 10px;
+        background-color: #1f2937;
+        padding: 20px;
+        border: 1px solid #374151;
+    }
+    </style>
+    """, unsafe_allow_html=True)
 
-st.divider()
+# --- HEADER ---
+st.title("🏛️ The Exhibits: Featured Works")
+st.write("Browse through the collection of software solutions where logic meets aesthetic.")
+st.write("---")
 
-# --- Project 2: Calculator App ---
-with st.container():
-    st.subheader("🧮 Malupitang Calculator")
-    col3, col4 = st.columns([2, 1])
-    with col3:
-        st.write("""
-        A multi-purpose calculator application built using Streamlit. 
-        This project focuses on providing a clean, responsive interface 
-        for performing various mathematical and data calculations.
-        """)
-        st.write("**Tech Stack:** Streamlit, Python")
-    with col4:
-        if st.button("View Source Code (Demo)"):
-            st.info("Check my GitHub repository for the full source!")
+# --- MAIN EXHIBIT: ECOTRACK ---
+st.header("Masterpiece: EcoTrack")
+col_img, col_text = st.columns([1.5, 1], gap="large")
 
-st.divider()
+with col_img:
+    # Main project visual - Replace with a screenshot of your EcoTrack app later!
+    st.image("https://placehold.co/800x500/1f2937/ffffff?text=EcoTrack+UI+Masterpiece", 
+             caption="Exhibition: Real-Time Garbage Truck Tracking System")
 
-# --- Project 3: Sales Analysis Tool ---
-with st.container():
-    st.subheader("📈 Sales Data Visualization")
+with col_text:
+    st.subheader("The Concept")
     st.write("""
-    A data analysis tool that uses Matplotlib to generate visualizations 
-    from sales records, helping businesses track performance trends.
+    **EcoTrack** is a digital solution designed for Barangay Cabitan to modernize 
+    waste management. It bridges the gap between community members and 
+    sanitation services through real-time logistics.
     """)
-    st.write("**Tech Stack:** Python, Matplotlib, Pandas")
+    
+    st.info("""
+    **Key Features:**
+    - 📍 **Real-Time Logistics:** Live tracking of garbage trucks.
+    - ♻️ **Sustainability Focus:** Encouraging proper waste disposal.
+    - 🏗️ **Architecture:** Built with Python, Streamlit, and real-time data sync.
+    """)
+    
+    st.write("**Curator's Note:** Originally defended in March 2026, this project has been refined to focus on high-precision tracking.")
+    st.link_button("View Source Canvas (GitHub)", "https://github.com/KingKiero/EcoTrack")
+
+st.write("---")
+
+# --- SECONDARY EXHIBITS ---
+st.header("Supporting Collections")
+col1, col2 = st.columns(2)
+
+with col1:
+    st.image("https://placehold.co/600x300/262730/ffffff?text=Malupitang+Calculator")
+    st.subheader("The Malupitang Calculator")
+    st.write("""
+    A multi-purpose application developed during 3rd Year (BSCS 3C). 
+    This project explores the intersection of high-speed calculation 
+    and Streamlit-based UI design.
+    """)
+    st.caption("Completed: April 2026")
+
+with col2:
+    st.image("https://placehold.co/600x300/262730/ffffff?text=Sales+Data+Visualizer")
+    st.subheader("Data Art: Sales Analysis")
+    st.write("""
+    Using Matplotlib to turn raw sales data into meaningful visual art. 
+    This exhibit showcases the power of Python in translating numbers 
+    into visual insights.
+    """)
+    st.caption("Completed: March 2026")
+
+st.write("---")
+st.caption("© 2026 Kiero R. Espinosa | Project Curator")
